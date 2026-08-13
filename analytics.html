@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Analytics | StudentsHelper</title>
+    <meta name="description" content="Platform analytics — requests over time, category breakdown, top helpers.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <script src="js/theme.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="navbar">
+    <h2 style="font-family:verdana;color:rgb(3,3,27);" class="logo">StudentsHelper</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="login-btn">← Dashboard</a>
+    </div>
+</div>
+
+<div class="app-hero">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0;">📊 Analytics Dashboard</h1>
+    <p>Live insights on requests, categories, and your top helpers.</p>
+</div>
+
+<div class="analytics-container" style="margin-top:-20px;">
+
+    <!-- Summary Stats Row -->
+    <div class="analytics-summary-row">
+        <div class="analytics-stat-card">
+            <span class="analytics-big-num" id="analytics-total-requests">—</span>
+            <p>Total Requests</p>
+        </div>
+        <div class="analytics-stat-card">
+            <span class="analytics-big-num" id="analytics-accepted">—</span>
+            <p>Requests Accepted</p>
+        </div>
+        <div class="analytics-stat-card">
+            <span class="analytics-big-num" id="analytics-pending">—</span>
+            <p>Currently Pending</p>
+        </div>
+        <div class="analytics-stat-card">
+            <span class="analytics-big-num" id="analytics-messages">—</span>
+            <p>Messages Sent</p>
+        </div>
+        <div class="analytics-stat-card">
+            <span class="analytics-big-num" id="analytics-success-rate">—</span>
+            <p>Success Rate</p>
+        </div>
+    </div>
+
+    <!-- Line Chart: Requests Trend -->
+    <div class="chart-card">
+        <h3>📈 Requests Over Last 14 Days</h3>
+        <div class="chart-wrap">
+            <canvas id="requests-trend-chart"></canvas>
+        </div>
+    </div>
+
+    <!-- Two column charts -->
+    <div class="charts-grid">
+        <!-- Doughnut: Categories -->
+        <div class="chart-card">
+            <h3>🏷️ Request Categories</h3>
+            <div class="chart-wrap">
+                <canvas id="category-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Bar: Top Helpers -->
+        <div class="chart-card">
+            <h3>🏆 Top Helpers Leaderboard</h3>
+            <div class="chart-wrap">
+                <canvas id="helper-leaderboard-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <p id="admin-note" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 16px;color:#16a34a;font-size:14px;margin-top:10px;">
+        🛡️ <strong>Admin view:</strong> Showing platform-wide analytics. <a href="admin.html" style="color:#16a34a;font-weight:700;">Go to Admin Panel →</a>
+    </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

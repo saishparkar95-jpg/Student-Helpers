@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Help | StudentsHelper</title>
+    <meta name="description" content="Post a help request with category, urgency level, and expiry timer.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+
+<div class="navbar">
+    <h2 style="font-family:verdana;color:rgb(3,3,27);" class="logo">StudentsHelper</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="login-btn">← Back</a>
+    </div>
+</div>
+
+<div class="app-hero">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0;">Request Help</h1>
+    <p>Ask for notes, tutoring, or tech help from nearby students.</p>
+</div>
+
+<div class="request-container" style="margin-top:-20px;background:white;padding:30px;border-radius:14px;max-width:620px;margin-left:auto;margin-right:auto;box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+    <form id="helpForm" onsubmit="return submitHelpRequest()">
+
+        <!-- Title -->
+        <div class="input-group">
+            <label style="color:#333;font-weight:bold;">Request Title</label>
+            <input type="text" id="reqTitle" placeholder="E.g., Need DBMS notes urgently" required style="color:black;border:1px solid #ccc;background:#fff;">
+        </div>
+
+        <!-- Category (expanded) -->
+        <div class="input-group">
+            <label style="color:#333;font-weight:bold;">Category</label>
+            <select id="reqType" required style="color:black;border:1px solid #ccc;background:white;width:100%;padding:12px;border-radius:8px;">
+                <option value="">Select Category…</option>
+                <option value="Notes">📝 Notes</option>
+                <option value="Math Help">📐 Math Help</option>
+                <option value="Coding Help">💻 Coding Help</option>
+                <option value="Tech Help">🔧 Tech Help / Devices</option>
+                <option value="Tutoring">🎓 Tutoring</option>
+                <option value="Career Advice">💼 Career Advice</option>
+                <option value="Urgent Help">🚨 Urgent Help</option>
+                <option value="General">💬 General</option>
+            </select>
+        </div>
+
+        <!-- Urgency Level -->
+        <div class="input-group">
+            <label style="color:#333;font-weight:bold;">Urgency Level</label>
+            <select id="reqUrgency" style="color:black;border:1px solid #ccc;background:white;width:100%;padding:12px;border-radius:8px;">
+                <option value="Normal">🟢 Normal</option>
+                <option value="Urgent">🟡 Urgent</option>
+                <option value="Critical">🔴 Critical — Need ASAP</option>
+            </select>
+        </div>
+
+        <!-- Description -->
+        <div class="input-group">
+            <label style="color:#333;font-weight:bold;">Description</label>
+            <textarea id="reqDesc" placeholder="Describe exactly what you need…" required style="color:black;border:1px solid #ccc;background:white;width:100%;padding:12px;border-radius:8px;min-height:100px;resize:vertical;"></textarea>
+        </div>
+
+        <!-- Skills Needed -->
+        <div class="input-group">
+            <label style="color:#333;font-weight:bold;">🎯 Skills Needed <span style="color:#94a3b8;font-weight:400;">(for Smart Matching)</span></label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#334155;background:#f1f5f9;padding:7px 14px;border-radius:25px;border:2px solid transparent;transition:all 0.2s;">
+                    <input type="checkbox" class="skill-needed-check" value="Math" style="display:none;">📐 Math
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#334155;background:#f1f5f9;padding:7px 14px;border-radius:25px;border:2px solid transparent;transition:all 0.2s;">
+                    <input type="checkbox" class="skill-needed-check" value="Coding" style="display:none;">💻 Coding
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#334155;background:#f1f5f9;padding:7px 14px;border-radius:25px;border:2px solid transparent;transition:all 0.2s;">
+                    <input type="checkbox" class="skill-needed-check" value="Notes" style="display:none;">📝 Notes
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#334155;background:#f1f5f9;padding:7px 14px;border-radius:25px;border:2px solid transparent;transition:all 0.2s;">
+                    <input type="checkbox" class="skill-needed-check" value="Tech Help" style="display:none;">🔧 Tech
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#334155;background:#f1f5f9;padding:7px 14px;border-radius:25px;border:2px solid transparent;transition:all 0.2s;">
+                    <input type="checkbox" class="skill-needed-check" value="Tutoring" style="display:none;">🎓 Tutoring
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#334155;background:#f1f5f9;padding:7px 14px;border-radius:25px;border:2px solid transparent;transition:all 0.2s;">
+                    <input type="checkbox" class="skill-needed-check" value="Career" style="display:none;">💼 Career
+                </label>
+            </div>
+        </div>
+
+        <!-- Expiry -->
+        <div class="input-group">
+            <label style="color:#333;font-weight:bold;">⏳ Request Expiry</label>
+            <select id="reqExpiry" style="color:black;border:1px solid #ccc;background:white;width:100%;padding:12px;border-radius:8px;">
+                <option value="0">No Expiry</option>
+                <option value="1">Expires in 1 Hour</option>
+                <option value="2">Expires in 2 Hours</option>
+                <option value="6">Expires in 6 Hours</option>
+                <option value="24">Expires in 24 Hours</option>
+            </select>
+        </div>
+
+        <!-- Share GPS Location -->
+        <div class="input-group" style="display:flex;align-items:center;gap:12px;background:#f8fafc;padding:14px;border-radius:10px;border:1px solid #e2e8f0;">
+            <input type="checkbox" id="shareLocation" style="width:20px;height:20px;cursor:pointer;margin:0;display:inline-block;">
+            <div>
+                <label for="shareLocation" style="font-weight:600;color:#0f172a;cursor:pointer;font-size:14px;">📍 Share my location</label>
+                <p style="margin:2px 0 0;font-size:12px;color:#94a3b8;">Helps nearby students find your request on the map</p>
+            </div>
+        </div>
+
+        <button type="submit" class="login-submit-btn" style="margin-top:8px;">🚀 Post Request</button>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+
+<!-- Highlight skill-needed pills on select -->
+<script>
+document.querySelectorAll('.skill-needed-check').forEach(chk => {
+    chk.addEventListener('change', function() {
+        this.closest('label').style.background = this.checked ? '#ede9fe' : '#f1f5f9';
+        this.closest('label').style.color = this.checked ? '#7c3aed' : '#334155';
+        this.closest('label').style.borderColor = this.checked ? '#7c3aed' : 'transparent';
+    });
+});
+</script>
+
+</body>
+</html>

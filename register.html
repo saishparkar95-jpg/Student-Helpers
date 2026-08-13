@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register | StudentsHelper</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your StudentsHelper account and set your skills to get matched.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <style>body { margin: 0; padding: 0; }</style>
+</head>
+<body>
+
+<div class="login-hero">
+    <div class="login-bg-shape shape-a"></div>
+    <div class="login-bg-shape shape-b"></div>
+
+    <div class="login-box animate-login" style="max-width:480px;">
+        <div class="login-header">
+            <h1>Create Account</h1>
+            <p>Join the student community — set your skills to get matched with requests</p>
+        </div>
+
+        <form onsubmit="return validateForm(event)">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your name" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="At least 6 characters" required>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+            </div>
+
+            <!-- Skills Selection -->
+            <div class="input-group">
+                <label style="color:#cbd5e1;font-size:14px;font-weight:600;">🎯 Your Skills <span style="color:#64748b;font-weight:400;">(Select all that apply)</span></label>
+                <div class="skills-grid" style="margin-top:8px;">
+                    <span><input type="checkbox" class="skill-check" id="sk-math" value="Math" style="display:none;">
+                    <label for="sk-math" class="skill-pill-label">📐 Math</label></span>
+
+                    <span><input type="checkbox" class="skill-check" id="sk-coding" value="Coding" style="display:none;">
+                    <label for="sk-coding" class="skill-pill-label">💻 Coding</label></span>
+
+                    <span><input type="checkbox" class="skill-check" id="sk-notes" value="Notes" style="display:none;">
+                    <label for="sk-notes" class="skill-pill-label">📝 Notes</label></span>
+
+                    <span><input type="checkbox" class="skill-check" id="sk-tech" value="Tech Help" style="display:none;">
+                    <label for="sk-tech" class="skill-pill-label">🔧 Tech Help</label></span>
+
+                    <span><input type="checkbox" class="skill-check" id="sk-tutor" value="Tutoring" style="display:none;">
+                    <label for="sk-tutor" class="skill-pill-label">🎓 Tutoring</label></span>
+
+                    <span><input type="checkbox" class="skill-check" id="sk-career" value="Career" style="display:none;">
+                    <label for="sk-career" class="skill-pill-label">💼 Career</label></span>
+
+                    <span><input type="checkbox" class="skill-check" id="sk-other" value="Other" style="display:none;">
+                    <label for="sk-other" class="skill-pill-label">✨ Other</label></span>
+                </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="input-group">
+                <label style="color:#cbd5e1;font-size:14px;font-weight:600;">🕐 Availability</label>
+                <div class="skills-grid" style="margin-top:8px;">
+                    <span><input type="checkbox" class="avail-check" id="av-morning" value="Morning" style="display:none;">
+                    <label for="av-morning" class="skill-pill-label">🌅 Morning</label></span>
+
+                    <span><input type="checkbox" class="avail-check" id="av-afternoon" value="Afternoon" style="display:none;">
+                    <label for="av-afternoon" class="skill-pill-label">☀️ Afternoon</label></span>
+
+                    <span><input type="checkbox" class="avail-check" id="av-evening" value="Evening" style="display:none;">
+                    <label for="av-evening" class="skill-pill-label">🌙 Evening</label></span>
+                </div>
+            </div>
+
+            <button type="submit" class="login-submit-btn" style="margin-top:8px;">🚀 Register</button>
+
+            <p class="login-footer-text">
+                Already have an account? <a href="login.html">Login</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

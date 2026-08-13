@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — StudentsHelper</title>
+    <meta name="description" content="Sign in to StudentsHelper — connect with students, share notes, get help instantly.">
+    <meta name="theme-color" content="#020817">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/login-premium.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     FULL-PAGE SCENE
+══════════════════════════════════════ -->
+<div class="login-scene">
+
+    <!-- Background layers -->
+    <div class="login-grid"></div>
+
+    <!-- Animated orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+
+    <!-- Floating particles -->
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+    <div class="particle p6"></div>
+    <div class="particle p7"></div>
+    <div class="particle p8"></div>
+    <div class="particle p9"></div>
+    <div class="particle p10"></div>
+
+    <!-- ══════════════════════════════════
+         LOGIN CARD
+    ══════════════════════════════════ -->
+    <div class="lc" role="main" aria-label="Login form">
+
+        <!-- Brand icon + heading -->
+        <div class="lc-brand">
+            <div style="display:flex;justify-content:center;">
+                <div class="lc-icon-wrap">
+                    <span class="lc-icon">🎓</span>
+                </div>
+            </div>
+            <h1 class="lc-h1">Welcome Back</h1>
+            <p class="lc-subtitle">Sign in to your StudentsHelper account</p>
+        </div>
+
+        <!-- Error message bar -->
+        <div id="login-error-msg"
+             class="lc-error"
+             style="display:none;"
+             role="alert"
+             aria-live="assertive">
+        </div>
+
+        <!-- ── Email / Password Form ── -->
+        <form class="lc-form"
+              onsubmit="return loginValidate(event)"
+              id="login-form"
+              novalidate>
+
+            <!-- Email field -->
+            <div class="lc-field">
+                <label class="lc-label" for="loginEmail">Email Address</label>
+                <div class="lc-input-wrap">
+                    <span class="lc-input-icon" aria-hidden="true">✉️</span>
+                    <input class="lc-input"
+                           type="email"
+                           id="loginEmail"
+                           name="email"
+                           placeholder="you@university.edu"
+                           required
+                           autocomplete="email"
+                           spellcheck="false">
+                </div>
+            </div>
+
+            <!-- Password field -->
+            <div class="lc-field">
+                <label class="lc-label" for="loginPassword">Password</label>
+                <div class="lc-input-wrap">
+                    <span class="lc-input-icon" aria-hidden="true">🔒</span>
+                    <input class="lc-input has-eye"
+                           type="password"
+                           id="loginPassword"
+                           name="password"
+                           placeholder="Enter your password"
+                           required
+                           autocomplete="current-password">
+                    <button type="button"
+                            class="lc-eye"
+                            id="pwd-toggle"
+                            onclick="lcTogglePwd()"
+                            aria-label="Toggle password visibility">
+                        👁
+                    </button>
+                </div>
+            </div>
+
+            <!-- Remember me + Forgot password -->
+            <div class="lc-meta-row">
+                <label class="lc-remember">
+                    <input type="checkbox" id="remember-me" name="remember">
+                    Remember me
+                </label>
+                <a href="forgot-password.html" class="lc-forgot">Forgot password?</a>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit"
+                    class="lc-btn-primary"
+                    id="login-submit-btn"
+                    aria-label="Login to your account">
+                <span id="btn-label">Login to Account</span>
+            </button>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="lc-footer">
+            <p>New to StudentsHelper? <a href="register.html">Create a free account →</a></p>
+            <div class="lc-trust" style="margin-top:14px;">
+                <span class="lc-trust-item">🔒 Secure login</span>
+                <span class="lc-trust-item">🎓 Student community</span>
+                <span class="lc-trust-item">⚡ Instant access</span>
+            </div>
+        </div>
+
+    </div>
+    <!-- end .lc -->
+
+</div>
+<!-- end .login-scene -->
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+
+<script>
+/* ── Page-level helpers ── */
+
+// Password toggle
+window.lcTogglePwd = function() {
+    const input  = document.getElementById('loginPassword');
+    const toggle = document.getElementById('pwd-toggle');
+    if (!input) return;
+    const isPass = input.type === 'password';
+    input.type   = isPass ? 'text' : 'password';
+    if (toggle) toggle.textContent = isPass ? '🙈' : '👁';
+    toggle?.setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+};
+
+// Override showLoginError to use .lc-error styling
+window.showLoginError = function(msg) {
+    const bar = document.getElementById('login-error-msg');
+    if (!bar) return;
+    bar.innerHTML = '⚠️ ' + msg;
+    bar.style.display = 'flex';
+    clearTimeout(bar._t);
+    bar._t = setTimeout(() => bar.style.display = 'none', 7000);
+};
+
+// Override loginValidate loading state for this new UI
+const _origLoginValidate = window.loginValidate;
+window.loginValidate = function(e) {
+    const btn   = document.getElementById('login-submit-btn');
+    const label = document.getElementById('btn-label');
+
+    if (btn && !btn.classList.contains('lc-loading')) {
+        btn.classList.add('lc-loading');
+        if (label) {
+            const spinner = document.createElement('div');
+            spinner.className = 'btn-spinner';
+            btn.prepend(spinner);
+            label.textContent = 'Signing in…';
+        }
+        // If login fails, restore button after 8s max
+        setTimeout(() => {
+            btn.classList.remove('lc-loading');
+            const sp = btn.querySelector('.btn-spinner');
+            if (sp) sp.remove();
+            if (label) label.textContent = 'Login to Account';
+        }, 8000);
+    }
+
+    return _origLoginValidate ? _origLoginValidate(e) : true;
+};
+
+// Override google button loading state
+const _origLoginWithGoogle = window.loginWithGoogle;
+window.loginWithGoogle = function() {
+    const btn     = document.getElementById('google-signin-btn');
+    const spinner = document.getElementById('google-spinner');
+    const label   = btn?.querySelector('.google-btn-label');
+
+    if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = '0.75';
+        btn.style.pointerEvents = 'none';
+    }
+    if (spinner) spinner.style.display = 'flex';
+    if (label)   label.textContent = 'Redirecting to Google…';
+
+    return _origLoginWithGoogle?.();
+};
+
+// Ripple on login button
+document.getElementById('login-submit-btn')?.addEventListener('click', function(e) {
+    const rect = this.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    const r = document.createElement('span');
+    r.className = 'ripple-effect';
+    r.style.cssText = `left:${x}px;top:${y}px;`;
+    this.appendChild(r);
+    setTimeout(() => r.remove(), 700);
+});
+</script>
+
+</body>
+</html>

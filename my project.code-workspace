@@ -1,0 +1,21 @@
+{
+	"folders": [
+		{
+			"path": "../../../../../my project"
+		},
+		{
+			"path": "../../../Downloads/Stay on track on dropout student/Stay on track on dropout student"
+		},
+		{
+			"path": "../../../Downloads/student-helper-main (1)/student-helper-main"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"java.compile.nullAnalysis.mode": "automatic",
+		"liveServer.settings.multiRootWorkspaceName": "website",
+		"liveServer.settings.port": 5501
+	}
+}

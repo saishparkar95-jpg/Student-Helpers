@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗺️ Map | StudentsHelper</title>
+    <meta name="description" content="See nearby help requests on an interactive map.">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; }
+        .map-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: 55px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .map-nav h2 { font-family: verdana; color: rgb(3,3,27); font-size: 22px; margin: 0; }
+        .map-status-bar { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #cbd5e1; padding: 8px 20px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+    </style>
+</head>
+<body>
+
+<!-- Slim navbar -->
+<div class="map-nav">
+    <h2>StudentsHelper</h2>
+    <div style="display:flex;gap:12px;align-items:center;">
+        <span id="map-status" style="font-size:13px;color:#64748b;">Loading…</span>
+        <a href="dashboard.html" class="login-btn" style="background:#2563eb;color:white;padding:6px 14px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">← Back</a>
+    </div>
+</div>
+
+<!-- Status bar -->
+<div class="map-status-bar">
+    <span>📍</span>
+    <span>Interactive Map — Click markers to view request details and help students</span>
+    <span style="margin-left:auto;font-weight:700;" id="map-request-count">Loading…</span>
+</div>
+
+<!-- Map + Sidebar layout -->
+<div class="map-page-layout">
+    <!-- Leaflet Map -->
+    <div id="map"></div>
+
+    <!-- Sidebar: requests without GPS coords -->
+    <div class="map-sidebar">
+        <h3>🌐 Online Requests</h3>
+        <p class="map-sidebar-count">Requests without pinned location</p>
+        <div id="map-sidebar-list">
+            <p style="color:#94a3b8;font-size:14px;text-align:center;padding:20px;">⏳ Loading…</p>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/map.js"></script>
+
+</body>
+</html>

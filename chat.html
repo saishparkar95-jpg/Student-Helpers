@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat | StudentsHelper</title>
+    <meta name="description" content="Real-time chat for your help request.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <script src="js/theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2 style="font-family: verdana; color: rgb(3, 3, 27);" class="logo">StudentsHelper</h2>
+    <div class="nav-links">
+        <a href="javascript:history.back()" class="login-btn">← Back</a>
+    </div>
+</div>
+
+<div class="app-hero" style="padding:40px;">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0; font-size:28px;" id="chat-request-title">💬 Chat</h1>
+    <p>Real-time messaging for this request</p>
+</div>
+
+<!-- CHAT UI -->
+<div class="chat-container" style="margin-top:-20px;">
+
+    <div class="chat-header">
+        <span style="font-size:32px;">💬</span>
+        <div>
+            <h2 id="chat-header-title">Request Chat</h2>
+            <p style="margin:0; font-size:13px; color:#94a3b8;">Messages update in real time</p>
+        </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="chat-messages" id="chat-messages">
+        <p style="color:#94a3b8; text-align:center; padding:40px;">⏳ Loading messages…</p>
+    </div>
+
+    <!-- Input Row -->
+    <div class="chat-input-row">
+        <input
+            type="text"
+            id="chat-input"
+            placeholder="Type a message… (Enter to send)"
+            autocomplete="off"
+            maxlength="500"
+        >
+        <button class="chat-send-btn" id="chat-send-btn" title="Send message">➤</button>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

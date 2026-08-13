@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | StudentsHelper</title>
+    <meta name="description" content="Admin panel — monitor platform, manage users, handle reports.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <script src="js/theme.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="navbar">
+    <h2 style="font-family:verdana;color:rgb(3,3,27);" class="logo">StudentsHelper</h2>
+    <div class="nav-links">
+        <a href="analytics.html" class="login-btn" style="margin-right:8px;">📊 Analytics</a>
+        <a href="dashboard.html" class="login-btn">← Dashboard</a>
+    </div>
+</div>
+
+<div class="app-hero">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0;">🛡️ Admin Panel</h1>
+    <p>Monitor activity, manage users, handle reports, keep the platform healthy.</p>
+</div>
+
+<div id="admin-panel-root" style="padding:20px;margin-top:-20px;">
+<div class="admin-container">
+
+    <!-- TABS -->
+    <div class="admin-tabs">
+        <button class="admin-tab-btn active" data-tab="monitor">📊 Monitor</button>
+        <button class="admin-tab-btn" data-tab="users">👥 Users</button>
+        <button class="admin-tab-btn" data-tab="requests">📋 Requests</button>
+        <button class="admin-tab-btn" data-tab="reports" style="position:relative;">
+            🚫 Reports
+            <span id="admin-reports-count" style="position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid white;">0</span>
+        </button>
+    </div>
+
+    <!-- TAB: MONITOR -->
+    <div class="admin-panel active" id="admin-tab-monitor">
+        <div class="admin-section-label">📊 Platform Overview</div>
+        <div class="admin-stats-row">
+            <div class="admin-stat-card"><div class="big-num" id="admin-total-requests">…</div><p>Total Requests</p></div>
+            <div class="admin-stat-card"><div class="big-num" id="admin-pending-reqs">…</div><p>Pending</p></div>
+            <div class="admin-stat-card"><div class="big-num" id="admin-total-helped">…</div><p>Help Sessions</p></div>
+            <div class="admin-stat-card"><div class="big-num" id="admin-total-users">…</div><p>Active Users</p></div>
+        </div>
+
+        <div class="admin-section-label" style="margin-top:30px;">🔗 Quick Links</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+            <a href="analytics.html" style="text-decoration:none;">
+                <div style="background:white;border-radius:12px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border-left:4px solid #6366f1;cursor:pointer;">
+                    <p style="font-weight:700;color:#0f172a;margin:0 0 4px;">📊 Analytics Dashboard</p>
+                    <p style="color:#64748b;font-size:13px;margin:0;">View detailed charts and trends</p>
+                </div>
+            </a>
+            <a href="map.html" style="text-decoration:none;">
+                <div style="background:white;border-radius:12px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border-left:4px solid #22c55e;cursor:pointer;">
+                    <p style="font-weight:700;color:#0f172a;margin:0 0 4px;">🗺️ Request Map</p>
+                    <p style="color:#64748b;font-size:13px;margin:0;">See geographic distribution</p>
+                </div>
+            </a>
+            <div style="background:white;border-radius:12px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border-left:4px solid #f59e0b;">
+                <p style="font-weight:700;color:#0f172a;margin:0 0 4px;">💡 Verify Users</p>
+                <p style="color:#64748b;font-size:13px;margin:0;">In Supabase → Auth → Users → Edit → set <code>is_verified: true</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: USERS -->
+    <div class="admin-panel" id="admin-tab-users">
+        <div class="admin-section-label">👥 All Users (by Request History)</div>
+        <div style="overflow-x:auto;">
+            <table class="admin-table">
+                <thead><tr><th>#</th><th>Name</th><th>User ID</th><th>Action</th></tr></thead>
+                <tbody id="admin-users-table-body">
+                    <tr><td colspan="4" style="text-align:center;color:#94a3b8;">⏳ Loading…</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="color:#94a3b8;font-size:13px;margin-top:12px;">⚠️ "Remove" deletes all requests by that user. To delete accounts, use Supabase Auth dashboard.</p>
+    </div>
+
+    <!-- TAB: REQUESTS -->
+    <div class="admin-panel" id="admin-tab-requests">
+        <div class="admin-section-label">📋 All Help Requests</div>
+        <div style="overflow-x:auto;">
+            <table class="admin-table">
+                <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="admin-requests-table-body">
+                    <tr><td colspan="5" style="text-align:center;color:#94a3b8;">⏳ Loading…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAB: REPORTS -->
+    <div class="admin-panel" id="admin-tab-reports">
+        <div class="admin-section-label">🚫 User Reports</div>
+        <div style="overflow-x:auto;">
+            <table class="admin-table">
+                <thead><tr><th>Reported User</th><th>Reason</th><th>Date</th><th>Action</th></tr></thead>
+                <tbody id="admin-reports-table-body">
+                    <tr><td colspan="4" style="text-align:center;color:#94a3b8;">⏳ Loading…</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="color:#94a3b8;font-size:13px;margin-top:12px;">Dismiss report after review. Consider removing user's requests if verified abuse.</p>
+    </div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

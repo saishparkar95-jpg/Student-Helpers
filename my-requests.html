@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests | StudentsHelper</title>
+    <meta name="description" content="Track all your help requests — status, chat, and rate your helpers.">
+    <link rel="manifest" href="/manifest.json">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="navbar">
+    <h2 style="font-family:verdana;" class="logo">StudentsHelper</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="login-btn">← Back</a>
+    </div>
+</div>
+
+<div class="app-hero">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0;">My Requests</h1>
+    <p>Track the status of all your posted help requests.</p>
+</div>
+
+<div class="request-container" style="margin-top:-20px;">
+    <div id="my-requests-list">
+        <!-- JS dynamically renders user requests here -->
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

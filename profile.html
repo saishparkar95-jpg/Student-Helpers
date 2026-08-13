@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | StudentsHelper</title>
+    <meta name="description" content="Manage your student profile, photo, skills and activity stats.">
+    <link rel="manifest" href="/manifest.json">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/avatar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js for personal activity chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="navbar">
+    <h2 style="font-family:verdana;" class="logo">StudentsHelper</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="login-btn">← Back</a>
+    </div>
+</div>
+
+<div class="app-hero">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0;">My Profile</h1>
+    <p>Your student identity, skills, photo, and activity at a glance.</p>
+</div>
+
+<div class="profile-container" style="margin-top:-20px;" id="profile-stats-container">
+
+    <!-- LEFT: PROFILE CARD -->
+    <div class="profile-card">
+
+        <!-- ══════════════════════════════
+             AVATAR MANAGEMENT SYSTEM
+        ══════════════════════════════ -->
+        <div class="avatar-wrap" id="avatar-wrap">
+
+            <!-- Circular clickable avatar -->
+            <div class="avatar-display" id="avatar-display"
+                 title="Click or drag an image to change your photo"
+                 role="button" tabindex="0"
+                 aria-label="Change profile photo"
+                 onkeydown="if(event.key==='Enter'||event.key===' ')triggerAvatarUpload()">
+
+                <!-- Actual photo (hidden by default) -->
+                <img id="avatar-img"
+                     alt="Profile photo"
+                     class="avatar-img"
+                     style="display:none;">
+
+                <!-- Initials fallback (shown by default) -->
+                <div class="avatar-initials" id="avatar-initials">S</div>
+
+                <!-- Loading overlay -->
+                <div class="avatar-loading" id="avatar-loading" style="display:none;">
+                    <div class="avatar-spinner"></div>
+                    <span class="avatar-loading-text">Processing…</span>
+                </div>
+
+                <!-- Hover overlay ("Change Photo") -->
+                <div class="avatar-overlay" id="avatar-overlay">
+                    <div class="avatar-overlay-icon">📷</div>
+                    <div class="avatar-overlay-text">Change Photo</div>
+                    <div class="avatar-overlay-sub">JPG or PNG, max 2 MB</div>
+                </div>
+            </div>
+
+            <!-- Hidden file input -->
+            <input type="file"
+                   id="avatar-file-input"
+                   accept="image/jpeg,image/jpg,image/png,.jpg,.jpeg,.png"
+                   aria-label="Upload profile photo"
+                   style="display:none;">
+
+            <!-- Hint text -->
+            <p class="avatar-hint" id="avatar-hint-text">
+                Click above or drag &amp; drop an image
+            </p>
+
+            <!-- Control buttons -->
+            <div class="avatar-controls">
+                <button class="avatar-upload-btn"
+                        onclick="triggerAvatarUpload()"
+                        title="Upload a new profile photo">
+                    📷 Change Photo
+                </button>
+                <button class="avatar-remove-btn no-ripple"
+                        id="avatar-remove-btn"
+                        onclick="removeProfilePhoto()"
+                        title="Remove photo and use default avatar"
+                        style="display:none;">
+                    🗑 Remove
+                </button>
+            </div>
+
+            <!-- File constraints info -->
+            <div class="avatar-file-info">
+                <span class="file-info-pill">✓ JPG / PNG</span>
+                <span class="file-info-pill">✓ Max 2 MB</span>
+            </div>
+        </div>
+        <!-- ══ END AVATAR ══ -->
+
+        <h2>Student</h2>
+        <p class="email">student@email.com</p>
+
+        <!-- Verified badge -->
+        <span class="verified-badge profile-verified-badge" style="display:none;margin:8px auto;">✔ Verified</span>
+
+        <div class="profile-info" style="margin-top:16px;">
+            <p><strong>Joined:</strong> <span id="profile-joined">—</span></p>
+            <p><strong>Availability:</strong> <span id="profile-availability">—</span></p>
+        </div>
+
+        <!-- Skills -->
+        <div class="profile-skills-section" style="margin-top:16px;text-align:left;">
+            <h4>🎯 My Skills</h4>
+            <div id="profile-skills-container" class="skills-grid">
+                <span style="color:#94a3b8;font-size:13px;">Loading…</span>
+            </div>
+        </div>
+
+        <a href="settings.html">
+            <button class="edit-btn" style="margin-top:16px;">⚙️ Settings</button>
+        </a>
+    </div>
+
+    <!-- RIGHT: STATS + CHART -->
+    <div class="profile-stats">
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3 id="profile-stat-requests">—</h3>
+                <p>Requests Made</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="profile-stat-helped">—</h3>
+                <p>Helped Others</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="profile-stat-pending">—</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+
+        <!-- Activity Chart -->
+        <div class="profile-chart-card">
+            <h4>📊 My Activity Overview</h4>
+            <div class="profile-chart-wrap">
+                <canvas id="profile-activity-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Quick links -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+            <a href="my-requests.html" style="text-decoration:none;">
+                <div class="profile-quick-link" style="border-top:3px solid #6366f1;">
+                    <p style="font-size:24px;margin:0 0 6px;">📂</p>
+                    <p style="font-size:14px;font-weight:600;color:#0f172a;margin:0;">My Requests</p>
+                </div>
+            </a>
+            <a href="help-others.html" style="text-decoration:none;">
+                <div class="profile-quick-link" style="border-top:3px solid #22c55e;">
+                    <p style="font-size:24px;margin:0 0 6px;">🤝</p>
+                    <p style="font-size:14px;font-weight:600;color:#0f172a;margin:0;">Help Others</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/profile-photo.js"></script>
+
+</body>
+</html>

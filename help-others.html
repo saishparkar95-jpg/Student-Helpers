@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Others | StudentsHelper</title>
+    <meta name="description" content="Help other students — smart matching by skills or browse all requests.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="manifest" href="/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="js/theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2 style="font-family:verdana;color:rgb(3,3,27);" class="logo">StudentsHelper</h2>
+        <div class="nav-links">
+            <a href="dashboard.html" class="login-btn">← Back</a>
+        </div>
+    </div>
+
+    <div class="app-hero">
+        <div class="app-hero-shape app-shape1"></div>
+        <div class="app-hero-shape app-shape2"></div>
+        <h1 style="margin:0;">Help Others</h1>
+        <p>Assist your peers — use Smart Match to find requests matching your skills.</p>
+    </div>
+
+    <div class="help-container" style="margin-top:-20px;">
+
+        <!-- SMART MATCH TABS -->
+        <div class="match-tabs-bar">
+            <button class="match-tab-btn active" data-tab="smart">🎯 Smart Match</button>
+            <button class="match-tab-btn" data-tab="all">📋 All Requests</button>
+        </div>
+
+        <!-- GPS Sort Bar -->
+        <div class="gps-bar">
+            <span style="font-size:22px;">📍</span>
+            <p>Sort results by your distance from each request</p>
+            <button class="btn-gps" id="gps-sort-btn" onclick="toggleGPSSort(this)">
+                📍 Sort by Distance
+            </button>
+        </div>
+
+        <!-- Dynamic content (Smart Match by default) -->
+        <div id="help-others-list">
+            <!-- JS renders here -->
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/ui.js"></script>
+
+</body>
+</html>

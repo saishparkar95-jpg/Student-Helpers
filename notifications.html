@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | StudentsHelper</title>
+    <meta name="description" content="Real-time notifications for your help requests and messages.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <script src="js/theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2 style="font-family: verdana; color: rgb(3, 3, 27);" class="logo">StudentsHelper</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="login-btn">← Dashboard</a>
+    </div>
+</div>
+
+<div class="app-hero">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0;">🔔 Notifications</h1>
+    <p>Stay up to date — real-time alerts for your requests and messages.</p>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="notification-container" style="margin-top:-20px;">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0; font-size:22px; color:#0f172a;">Your Notifications</h2>
+        <button id="mark-all-read-btn" class="mark-read-btn">✓ Mark all as read</button>
+    </div>
+
+    <!-- Dynamic real-time notifications list -->
+    <div class="notification-list" id="notifications-dynamic-list">
+        <p style="text-align:center; color:#888; padding:40px;">⏳ Loading notifications…</p>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

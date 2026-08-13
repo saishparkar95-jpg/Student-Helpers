@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings | StudentsHelper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+         /* ===== DARK MODE ===== */
+body.dark {
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+body.dark .settings-card {
+    background: #020617;
+    box-shadow: none;
+}
+
+body.dark .setting-item {
+    border: 1px solid #1e293b;
+}
+
+body.dark .setting-item:hover {
+    background: #020617;
+}
+
+body.dark .setting-text p {
+    color: #94a3b8;
+}
+
+body.dark .arrow {
+    color: #64748b;
+}
+
+body.dark .logout {
+    background: #3f1d1d;
+    border-color: #7f1d1d;
+}
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+        }
+
+        /* NAVBAR PLACEHOLDER */
+        .navbar {
+            height: 60px;
+            background: white;
+        }
+
+        /* PAGE CONTAINER */
+        .settings-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .settings-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .settings-card h1 {
+            margin-top: 0;
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+        /* SETTINGS ITEM */
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.25s;
+            margin-bottom: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .setting-item:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .setting-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .icon {
+            font-size: 22px;
+        }
+
+        .setting-text h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .setting-text p {
+            margin: 3px 0 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .arrow {
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+        /* LOGOUT */
+        .logout {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+        }
+
+        .logout:hover {
+            background: #fecaca;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+<div class="navbar">
+    <h2 style= "font-family: verdana; color: rgb(3, 3, 27);" "logo">StudentsHelper</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="login-btn">Back</a>
+    </div>
+</div>
+
+<div class="app-hero">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0;">⚙️ Settings</h1>
+    <p>Manage your account preferences and configurations.</p>
+</div>
+
+<div class="settings-container" style="margin-top:-20px;">
+
+    <div class="settings-card">
+
+            <!-- EDIT PROFILE -->
+            <div class="setting-item" onclick="location.href='profile.html'">
+                <div class="setting-left">
+                    <div class="icon">👤</div>
+                    <div class="setting-text">
+                        <h3>Edit Profile</h3>
+                        <p>Update your personal information</p>
+                    </div>
+                </div>
+                <div class="arrow">›</div>
+                <script>
+    // Apply saved theme on load
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark");
+
+        if (document.body.classList.contains("dark")) {
+            localStorage.setItem("theme", "dark");
+        } else {
+            localStorage.setItem("theme", "light");
+        }
+    }
+</script>
+
+            </div>
+
+            <!-- CHANGE PASSWORD -->
+            <div class="setting-item" onclick="location.href='change-password.html'">
+                <div class="setting-left">
+                    <div class="icon">🔐</div>
+                    <div class="setting-text">
+                        <h3>Change Password</h3>
+                        <p>Update your account password</p>
+                    </div>
+                </div>
+                <div class="arrow">›</div>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="setting-item" onclick="location.href='notifications.html'">
+                <div class="setting-left">
+                    <div class="icon">🔔</div>
+                    <div class="setting-text">
+                        <h3>Notification Settings</h3>
+                        <p>Manage notification preferences</p>
+                    </div>
+                </div>
+                <div class="arrow">›</div>
+            </div>
+
+            <!-- THEME -->
+<!-- DARK MODE TOGGLE -->
+<div class="setting-item" onclick="toggleDarkMode()">
+    <div class="setting-left">
+        <div class="icon" id="themeIcon">🌙</div>
+        <div class="setting-text">
+            <h3>Dark Mode</h3>
+            <p>Toggle light / dark theme</p>
+        </div>
+    </div>
+    <div class="arrow">›</div>
+</div>
+
+
+            <!-- LOGOUT -->
+            <div class="setting-item logout" onclick="location.href='index.html'">
+                <div class="setting-left">
+                    <div class="icon">🚪</div>
+                    <div class="setting-text">
+                        <h3>Logout</h3>
+                        <p>Sign out from your account</p>
+                    </div>
+                </div>
+                <div class="arrow">›</div>
+            </div>
+
+        </div>
+    </div>
+<script>
+    const icon = document.getElementById("themeIcon");
+
+    // Apply saved theme on load
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        icon.textContent = "🌞";
+    } else {
+        icon.textContent = "🌙";
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark");
+
+        if (document.body.classList.contains("dark")) {
+            localStorage.setItem("theme", "dark");
+            icon.textContent = "🌞";
+        } else {
+            localStorage.setItem("theme", "light");
+            icon.textContent = "🌙";
+        }
+    }
+</script>
+
+
+</body>
+</html>

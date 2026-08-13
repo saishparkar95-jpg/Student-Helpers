@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StudentsHelper</title>
+    <meta name="description" content="Your StudentsHelper dashboard — live stats, AI suggestions, nearby requests, and quick actions.">
+    <link rel="manifest" href="/manifest.json">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/avatar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2 style="font-family:verdana;color:rgb(3,3,27);" class="logo">StudentsHelper</h2>
+    <div class="menu-toggle" id="menu-toggle"></div>
+    <ul class="nav-links" id="nav-links">
+        <a href="dashboard.html">Home</a>
+        <a href="about2.html">About</a>
+        <a href="contact2.html">Contact</a>
+        <li class="profile-dropdown">
+            <button class="dropbtn" id="dropbtn">☰</button>
+            <ul class="dropdown-menu" id="dropdown-menu">
+                <a href="profile.html">👤 Profile</a>
+                <span class="notif-bell-wrap">
+                    <a href="notifications.html" id="notif-bell-link">🔔 Notifications</a>
+                </span>
+                <a href="analytics.html">📊 Analytics</a>
+                <a href="map.html">🗺️ Map</a>
+                <a href="settings.html">⚙️ Settings</a>
+                <a href="admin.html" id="admin-nav-link" style="display:none;color:#6366f1;">🛡️ Admin Panel</a>
+                <a href="#" class="logout-btn" onclick="logout(); return false;">🚪 Logout</a>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div class="app-hero">
+    <div class="app-hero-shape app-shape1"></div>
+    <div class="app-hero-shape app-shape2"></div>
+    <h1 style="margin:0;" class="dashboard-title">Welcome! Student 👋</h1>
+    <p>Here is what's happening today.</p>
+</div>
+
+<div class="dashboard-container" style="margin-top:-20px;">
+
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card"><h2>📤</h2><p>Requests Made</p><span id="stat-requests-made">—</span></div>
+        <div class="stat-card"><h2>⏳</h2><p>Pending Requests</p><span id="stat-pending">—</span></div>
+        <div class="stat-card"><h2>✅</h2><p>Helped Others</p><span id="stat-helped">—</span></div>
+    </div>
+
+    <!-- AI SUGGESTIONS -->
+    <div style="margin-bottom:30px;">
+        <h2 class="section-title" style="display:flex;align-items:center;gap:8px;">🤖 AI Suggestions</h2>
+        <div id="ai-suggestions-wrap">
+            <div class="ai-suggestion-card">
+                <span class="ai-icon">🤖</span>
+                <div class="ai-text"><strong>Loading your suggestions…</strong><p>Analysing your activity</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <h2 class="section-title">Quick Actions</h2>
+    <div class="action-grid">
+        <a href="request-help.html" class="action-card">📘 Request Help</a>
+        <a href="view-requests.html" class="action-card">👀 View Requests</a>
+        <a href="my-requests.html" class="action-card">📂 My Requests</a>
+        <a href="help-others.html" class="action-card">🤝 Help Others</a>
+        <a href="map.html" class="action-card" style="background:linear-gradient(135deg,#059669,#10b981);">🗺️ View Map</a>
+        <a href="analytics.html" class="action-card" style="background:linear-gradient(135deg,#7c3aed,#6366f1);">📊 Analytics</a>
+    </div>
+
+    <!-- LIVE ACTIVITY FEED -->
+    <div class="live-feed-section">
+        <h2 class="section-title" style="display:flex;align-items:center;gap:8px;">
+            <span class="live-dot"></span> Live Activity
+        </h2>
+        <div class="feed-list" id="live-feed-list">
+            <p style="color:#888;text-align:center;padding:20px;">⏳ Loading…</p>
+        </div>
+    </div>
+
+    <!-- NEARBY REQUESTS -->
+    <div class="nearby-section">
+        <h2 class="section-title">📍 Nearby Requests</h2>
+        <p style="color:#64748b;font-size:14px;margin-bottom:16px;">Help requests from students near your location</p>
+        <div id="nearby-requests-list">
+            <p style="color:#94a3b8;font-size:14px;">Requesting your location…</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/profile-photo.js"></script>
+<script src="js/google-auth.js"></script>
+
+<!-- PWA Install Banner -->
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const banner = document.createElement('div');
+    banner.className = 'pwa-banner';
+    banner.innerHTML = `
+        <span>📱 Install StudentsHelper as an app!</span>
+        <button class="pwa-install-btn" onclick="installPWA()">Install</button>
+        <button class="pwa-dismiss-btn" onclick="this.closest('.pwa-banner').remove()">✕</button>`;
+    document.body.appendChild(banner);
+});
+async function installPWA() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.querySelector('.pwa-banner')?.remove();
+}
+</script>
+
+</body>
+</html>
