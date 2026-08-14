@@ -136,9 +136,9 @@ body.dark .logout {
 
 <body>
 
-    <!-- NAVBAR -->
+<!-- NAVBAR -->
 <div class="navbar">
-    <h2 style= "font-family: verdana; color: rgb(3, 3, 27);" "logo">StudentsHelper</h2>
+    <h2 class="logo" style="font-family: verdana; color: rgb(3, 3, 27);">StudentsHelper</h2>
     <div class="nav-links">
         <a href="dashboard.html" class="login-btn">Back</a>
     </div>
@@ -155,96 +155,78 @@ body.dark .logout {
 
     <div class="settings-card">
 
-            <!-- EDIT PROFILE -->
-            <div class="setting-item" onclick="location.href='profile.html'">
-                <div class="setting-left">
-                    <div class="icon">👤</div>
-                    <div class="setting-text">
-                        <h3>Edit Profile</h3>
-                        <p>Update your personal information</p>
-                    </div>
+        <!-- EDIT PROFILE -->
+        <div class="setting-item" onclick="location.href='profile.html'">
+            <div class="setting-left">
+                <div class="icon">👤</div>
+                <div class="setting-text">
+                    <h3>Edit Profile</h3>
+                    <p>Update your personal information</p>
                 </div>
-                <div class="arrow">›</div>
-                <script>
-    // Apply saved theme on load
-    if (localStorage.getItem("theme") === "dark") {
-        document.body.classList.add("dark");
-    }
-
-    function toggleDarkMode() {
-        document.body.classList.toggle("dark");
-
-        if (document.body.classList.contains("dark")) {
-            localStorage.setItem("theme", "dark");
-        } else {
-            localStorage.setItem("theme", "light");
-        }
-    }
-</script>
-
             </div>
-
-            <!-- CHANGE PASSWORD -->
-            <div class="setting-item" onclick="location.href='change-password.html'">
-                <div class="setting-left">
-                    <div class="icon">🔐</div>
-                    <div class="setting-text">
-                        <h3>Change Password</h3>
-                        <p>Update your account password</p>
-                    </div>
-                </div>
-                <div class="arrow">›</div>
-            </div>
-
-            <!-- NOTIFICATIONS -->
-            <div class="setting-item" onclick="location.href='notifications.html'">
-                <div class="setting-left">
-                    <div class="icon">🔔</div>
-                    <div class="setting-text">
-                        <h3>Notification Settings</h3>
-                        <p>Manage notification preferences</p>
-                    </div>
-                </div>
-                <div class="arrow">›</div>
-            </div>
-
-            <!-- THEME -->
-<!-- DARK MODE TOGGLE -->
-<div class="setting-item" onclick="toggleDarkMode()">
-    <div class="setting-left">
-        <div class="icon" id="themeIcon">🌙</div>
-        <div class="setting-text">
-            <h3>Dark Mode</h3>
-            <p>Toggle light / dark theme</p>
+            <div class="arrow">›</div>
         </div>
+
+        <!-- CHANGE PASSWORD -->
+        <div class="setting-item" onclick="location.href='change-password.html'">
+            <div class="setting-left">
+                <div class="icon">🔐</div>
+                <div class="setting-text">
+                    <h3>Change Password</h3>
+                    <p>Update your account password</p>
+                </div>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="setting-item" onclick="location.href='notifications.html'">
+            <div class="setting-left">
+                <div class="icon">🔔</div>
+                <div class="setting-text">
+                    <h3>Notification Settings</h3>
+                    <p>Manage notification preferences</p>
+                </div>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
+        <!-- DARK MODE TOGGLE -->
+        <div class="setting-item" onclick="toggleDarkMode()">
+            <div class="setting-left">
+                <div class="icon" id="themeIcon">🌙</div>
+                <div class="setting-text">
+                    <h3>Dark Mode</h3>
+                    <p>Toggle light / dark theme</p>
+                </div>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="setting-item logout" onclick="location.href='index.html'">
+            <div class="setting-left">
+                <div class="icon">🚪</div>
+                <div class="setting-text">
+                    <h3>Logout</h3>
+                    <p>Sign out from your account</p>
+                </div>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
     </div>
-    <div class="arrow">›</div>
 </div>
 
-
-            <!-- LOGOUT -->
-            <div class="setting-item logout" onclick="location.href='index.html'">
-                <div class="setting-left">
-                    <div class="icon">🚪</div>
-                    <div class="setting-text">
-                        <h3>Logout</h3>
-                        <p>Sign out from your account</p>
-                    </div>
-                </div>
-                <div class="arrow">›</div>
-            </div>
-
-        </div>
-    </div>
 <script>
     const icon = document.getElementById("themeIcon");
 
     // Apply saved theme on load
     if (localStorage.getItem("theme") === "dark") {
         document.body.classList.add("dark");
-        icon.textContent = "🌞";
+        if (icon) icon.textContent = "🌞";
     } else {
-        icon.textContent = "🌙";
+        if (icon) icon.textContent = "🌙";
     }
 
     function toggleDarkMode() {
@@ -252,14 +234,13 @@ body.dark .logout {
 
         if (document.body.classList.contains("dark")) {
             localStorage.setItem("theme", "dark");
-            icon.textContent = "🌞";
+            if (icon) icon.textContent = "🌞";
         } else {
             localStorage.setItem("theme", "light");
-            icon.textContent = "🌙";
+            if (icon) icon.textContent = "🌙";
         }
     }
 </script>
-
 
 </body>
 </html>
