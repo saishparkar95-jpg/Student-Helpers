@@ -1,6 +1,19 @@
+# Dependencies
 node_modules/
-.DS_Store
-*.log
+package-lock.json
+
+# Environment & Secrets
 .env
-.vscode/
+.env.local
+*.log
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+
+# IDE Files (except tracked workspace settings)
+*.code-workspace
 .idea/
+*.suo
+*.ntvs*
+*.njsproj

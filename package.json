@@ -1,10 +1,10 @@
-﻿{
+{
   "name": "studentshelper",
   "version": "1.0.0",
   "description": "Micro-Help Network — StudentsHelper PWA",
   "scripts": {
-    "start": "live-server --port=3000 --open=index.html --watch=css,js,*.html",
-    "dev": "live-server --port=3000 --open=index.html --watch=css,js,*.html"
+    "start": "live-server frontend --port=3000 --open=index.html",
+    "dev": "live-server frontend --port=3000 --open=index.html"
   },
   "devDependencies": {
     "live-server": "^1.2.2"
